@@ -106,7 +106,9 @@ class ContentViewModel: ObservableObject {
         for index in offsets {
             let taskToDelete = taskList[index]
             modelContext.delete(taskToDelete)
-            user.experience -= 50
+            if user.experience > 0{
+                user.experience -= 50
+            }
         }
         filterTasksForSelectedDate()
     }
